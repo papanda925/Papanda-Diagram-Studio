@@ -3,7 +3,7 @@ const s=require('node:fs').readFileSync(require('node:path').join(__dirname,'../
 const h=s.slice(s.indexOf('function snapshot()'),s.indexOf('function save()'));
 const u=s.slice(s.indexOf("$('undo').onclick"),s.indexOf("$('export').onclick"));
 const handlers=s.slice(s.indexOf("$('routing').onchange"),s.indexOf('function draw()'));
-const run=new Function('assert',`let src={value:'flowchart TD'},parsedSource=src.value,positions=new Map(),direction='TD',history=[],cursor=-1,status={};let fields={routing:{value:'straight'},bendPenalty:{value:'24'},crossPenalty:{value:'40'},undo:{},redo:{}};let $=id=>fields[id];function parse(){if(!src.value.startsWith('flowchart'))return false;parsedSource=src.value;return true}function draw(){} `+h+u+handlers+`
+const run=new Function('assert',`let src={value:'flowchart TD'},parsedSource=src.value,positions=new Map(),direction='TD',history=[],cursor=-1,status={};let fields={routing:{value:'straight'},bendPenalty:{value:'24'},crossPenalty:{value:'40'},undo:{},redo:{},lineJump:{}};let $=id=>fields[id];function parse(){if(!src.value.startsWith('flowchart'))return false;parsedSource=src.value;return true}function draw(){} `+h+u+handlers+`
 record();fields.bendPenalty.value='80';fields.bendPenalty.onchange();fields.crossPenalty.value='120';fields.crossPenalty.onchange();
 fields.undo.onclick();assert.equal(fields.crossPenalty.value,'40');
 fields.undo.onclick();assert.equal(fields.bendPenalty.value,'24');
