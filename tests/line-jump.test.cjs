@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const s=require('node:fs').readFileSync(require('node:path').join(__dirname,'../apps/web/prototype/index.html'),'utf8');
+const jump=new Function(s.slice(s.indexOf('function jumpPath('),s.indexOf('function orthogonalPoints('))+';return jumpPath')();
+const p=[{x:0,y:50},{x:100,y:50}],v=x=>[{x,y:0},{x,y:100}];
+assert.ok(jump(p,[v(50)]).includes('Q50 40'));
+assert.ok(!jump(p,[]).includes('Q'));
+assert.ok(!jump(p,[[{x:50,y:50},{x:50,y:100}]]).includes('Q'));
+assert.equal((jump(p,[v(25),v(75)]).match(/Q/g)||[]).length,2);
+assert.equal((jump(p,[v(50),v(50)]).match(/Q/g)||[]).length,1);
+assert.ok(jump([...p].reverse(),[v(50)]).includes('L56 50 Q50 40 44 50'));
+console.log('6 line jump assertions passed');
